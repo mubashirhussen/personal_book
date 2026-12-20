@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
+import AppHeader from '@/components/AppHeader';
 import BookCard from '@/components/BookCard';
 import BookFormModal from '@/components/BookFormModal';
 import StatsCards from '@/components/StatsCards';
@@ -18,7 +19,7 @@ import { booksApi, dashboardApi } from '@/lib/api';
 import { BOOK_STATUS_OPTIONS } from '@/lib/constants';
 
 export default function DashboardPage() {
-  const { user, loading: authLoading, logout } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
 
   const [stats, setStats] = useState(null);
@@ -151,11 +152,6 @@ export default function DashboardPage() {
     setTagInput('');
   }
 
-  async function handleLogout() {
-    await logout();
-    router.replace('/login');
-  }
-
   if (authLoading || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center">
@@ -168,34 +164,9 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-stone-200 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-2.5 text-stone-900">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-stone-50">
-              <BookOpen className="h-4 w-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">
-              BookShelf
-            </span>
-          </div>
+      <AppHeader />
 
-          <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-stone-600 sm:inline">
-              {user.name}
-            </span>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Log out
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-stone-900">

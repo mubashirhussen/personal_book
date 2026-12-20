@@ -14,6 +14,8 @@ const { normalizeTags } = await import('../src/utils/normalizeTags.js');
 const { signToken, verifyToken } = await import('../src/utils/token.js');
 const { User } = await import('../src/models/User.js');
 const { Book } = await import('../src/models/Book.js');
+const { CatalogueBook } = await import('../src/models/CatalogueBook.js');
+const { UserBook } = await import('../src/models/UserBook.js');
 
 const app = createApp();
 
@@ -125,11 +127,15 @@ describe(
       await mongoose.connect(testMongoUri);
       await User.deleteMany({});
       await Book.deleteMany({});
+      await UserBook.deleteMany({});
+      await CatalogueBook.deleteMany({});
     });
 
     after(async () => {
       await User.deleteMany({});
       await Book.deleteMany({});
+      await UserBook.deleteMany({});
+      await CatalogueBook.deleteMany({});
       await mongoose.connection.close();
     });
 
@@ -242,6 +248,117 @@ describe(
     it('deletes User A book successfully', async () => {
       const res = await agentA.delete(`/api/books/${userABookId}`);
       assert.equal(res.status, 200);
+    });
+
+    it('supports catalogue listing, search, category/status filters, pagination, and user isolation', async () => {
+      const [catBook1, catBook2, catBook3] = await CatalogueBook.create([
+        {
+          title: 'Designing Data-Intensive Applications',
+          author: 'Martin Kleppmann',
+          category: 'Data Science',
+          description: 'Reliable, scalable, and maintainable systems.',
+          publishedYear: 2017,
+          sourceKey: 'designing data intensive applications::martin kleppmann',
+        },
+        {
+          title: 'The Pragmatic Programmer',
+          author: 'Andrew Hunt',
+          category: 'Programming and Software Development',
+          description: 'Journey to mastery.',
+          publishedYear: 1999,
+          sourceKey: 'the pragmatic programmer::andrew hunt',
+        },
+        {
+          title: 'Dune',
+          author: 'Frank Herbert',
+          category: 'Fiction and Literature',
+          description: 'Epic science fiction novel.',
+          publishedYear: 1965,
+          sourceKey: 'dune::frank herbert',
+        },
+      ]);
+
+      // Categories endpoint
+      const catRes = await agentA.get('/api/catalogue/categories');
+      assert.equal(catRes.status, 200);
+      assert.equal(catRes.body.data.totalBooks, 3);
+
+      // Pagination
+      const page1 = await agentA.get('/api/catalogue?page=1&limit=2&sort=title');
+      assert.equal(page1.status, 200);
+      assert.equal(page1.body.data.items.length, 2);
+      assert.equal(page1.body.data.pagination.total, 3);
+      assert.equal(page1.body.data.pagination.totalPages, 2);
+
+      // Search
+      const searchRes = await agentA.get('/api/catalogue?q=kleppmann');
+      assert.equal(searchRes.status, 200);
+      assert.equal(searchRes.body.data.items.length, 1);
+      assert.equal(searchRes.body.data.items[0].title, catBook1.title);
+
+      // Add catalogue book for User A
+      const addRes = await agentA.post('/api/my-books').send({
+        catalogueBookId: catBook1._id.toString(),
+        status: 'want-to-read',
+      });
+      assert.equal(addRes.status, 201);
+      const userARecordId = addRes.body.data.item.id;
+
+      // Duplicate add prevented (409)
+      const dupRes = await agentA.post('/api/my-books').send({
+        catalogueBookId: catBook1._id.toString(),
+      });
+      assert.equal(dupRes.status, 409);
+
+      // Update status to reading
+      const patchRes = await agentA
+        .patch(`/api/my-books/${userARecordId}/status`)
+        .send({ status: 'reading' });
+      assert.equal(patchRes.status, 200);
+      assert.equal(patchRes.body.data.item.status, 'reading');
+
+      // Filter catalogue by category + status combined
+      const comboRes = await agentA.get(
+        '/api/catalogue?category=Data%20Science&status=reading'
+      );
+      assert.equal(comboRes.status, 200);
+      assert.equal(comboRes.body.data.items.length, 1);
+
+      // User B isolation: cannot see in /my-books, cannot update or delete User A's record
+      const bList = await agentB.get('/api/my-books');
+      assert.equal(bList.status, 200);
+      assert.equal(bList.body.data.count, 0);
+
+      const bPatch = await agentB
+        .patch(`/api/my-books/${userARecordId}/status`)
+        .send({ status: 'completed' });
+      assert.equal(bPatch.status, 404);
+
+      const bDelete = await agentB.delete(`/api/my-books/${userARecordId}`);
+      assert.equal(bDelete.status, 404);
+
+      // Dashboard reflects User A's catalogue reading list (1 reading) and User B has 0
+      const dashA = await agentA.get('/api/dashboard');
+      assert.equal(dashA.status, 200);
+      assert.equal(dashA.body.data.catalogueReadingList.total, 1);
+      assert.equal(dashA.body.data.catalogueReadingList.counts.reading, 1);
+
+      const dashB = await agentB.get('/api/dashboard');
+      assert.equal(dashB.status, 200);
+      assert.equal(dashB.body.data.catalogueReadingList.total, 0);
+
+      // Single book detail
+      const detailRes = await agentA.get(`/api/catalogue/${catBook2._id}`);
+      assert.equal(detailRes.status, 200);
+      assert.equal(detailRes.body.data.book.readingRecord, null);
+
+      // Add another and remove first
+      await agentA.post('/api/my-books').send({
+        catalogueBookId: catBook3._id.toString(),
+        status: 'completed',
+      });
+      const delRes = await agentA.delete(`/api/my-books/${userARecordId}`);
+      assert.equal(delRes.status, 200);
     });
   }
 );

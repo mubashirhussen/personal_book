@@ -75,3 +75,33 @@ export const booksApi = {
 export const dashboardApi = {
   stats: () => request('/dashboard', { method: 'GET' }),
 };
+
+export const catalogueApi = {
+  list: ({ q = '', category = '', status = '', sort = 'title', page = 1, limit = 18 } = {}) => {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (category) params.set('category', category);
+    if (status) params.set('status', status);
+    if (sort) params.set('sort', sort);
+    params.set('page', String(page));
+    params.set('limit', String(limit));
+    return request(`/catalogue?${params.toString()}`, { method: 'GET' });
+  },
+  get: (id) => request(`/catalogue/${id}`, { method: 'GET' }),
+  categories: () => request('/catalogue/categories', { method: 'GET' }),
+};
+
+export const myBooksApi = {
+  list: ({ status = '', category = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (status) params.set('status', status);
+    if (category) params.set('category', category);
+    const query = params.toString();
+    return request(`/my-books${query ? `?${query}` : ''}`, { method: 'GET' });
+  },
+  add: ({ catalogueBookId, status = 'want-to-read' }) =>
+    request('/my-books', { method: 'POST', body: { catalogueBookId, status } }),
+  updateStatus: (recordId, status) =>
+    request(`/my-books/${recordId}/status`, { method: 'PATCH', body: { status } }),
+  remove: (recordId) => request(`/my-books/${recordId}`, { method: 'DELETE' }),
+};
