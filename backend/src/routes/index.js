@@ -3,7 +3,18 @@ import { getHealth } from '../controllers/healthController.js';
 import adminRoutes from './adminRoutes.js';
 import authRoutes from './authRoutes.js';
 import bookRoutes from './bookRoutes.js';
+import {
+  readingActivityRouter,
+  readingCalendarRouter,
+  readingStatisticsRouter,
+} from './calendarRoutes.js';
 import catalogueRoutes from './catalogueRoutes.js';
+import {
+  achievementsRouter,
+  challengesRouter,
+  myAchievementsRouter,
+  myChallengesRouter,
+} from './challengeRoutes.js';
 import {
   highlightsRouter,
   notesRouter,
@@ -17,6 +28,7 @@ import {
   readingProgressRouter,
   readingSessionsRouter,
 } from './readingRoutes.js';
+import recommendationRoutes from './recommendationRoutes.js';
 
 const router = Router();
 
@@ -34,5 +46,13 @@ router.use('/ratings', ratingsRouter);
 router.use('/reviews', reviewsRouter);
 router.use('/notes', notesRouter);
 router.use('/highlights', highlightsRouter);
+router.use('/recommendations', recommendationRoutes);
+router.use('/challenges', challengesRouter);
+router.use('/my-challenges', myChallengesRouter);
+router.use('/achievements', achievementsRouter);
+router.use('/my-achievements', myAchievementsRouter);
+router.use('/reading-calendar', readingCalendarRouter);
+router.use('/reading-activity', readingActivityRouter);
+router.use('/reading-statistics', readingStatisticsRouter);
 
 export default router;

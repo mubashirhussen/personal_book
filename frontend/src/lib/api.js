@@ -175,3 +175,38 @@ export const highlightsApi = {
   update: (id, data) => request(`/highlights/${id}`, { method: 'PUT', body: data }),
   remove: (id) => request(`/highlights/${id}`, { method: 'DELETE' }),
 };
+
+export const recommendationsApi = {
+  forYou: (limit = 12) => request(`/recommendations?limit=${limit}`, { method: 'GET' }),
+  similar: (bookId, limit = 8) =>
+    request(`/recommendations/similar/${bookId}?limit=${limit}`, { method: 'GET' }),
+  popular: (limit = 12) => request(`/recommendations/popular?limit=${limit}`, { method: 'GET' }),
+  trending: (limit = 12) => request(`/recommendations/trending?limit=${limit}`, { method: 'GET' }),
+  dismiss: (bookId) => request(`/recommendations/${bookId}/dismiss`, { method: 'POST' }),
+};
+
+export const challengesApi = {
+  list: () => request('/challenges', { method: 'GET' }),
+  mine: () => request('/my-challenges', { method: 'GET' }),
+  join: (id) => request(`/challenges/${id}/join`, { method: 'POST' }),
+  leave: (id) => request(`/challenges/${id}/leave`, { method: 'DELETE' }),
+};
+
+export const achievementsApi = {
+  list: () => request('/achievements', { method: 'GET' }),
+  mine: () => request('/my-achievements', { method: 'GET' }),
+};
+
+export const calendarApi = {
+  month: (year, month) =>
+    request(`/reading-calendar?year=${year}&month=${month}`, { method: 'GET' }),
+  day: (date) => request(`/reading-calendar/day/${date}`, { method: 'GET' }),
+  activity: ({ from = '', to = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    const q = params.toString();
+    return request(`/reading-activity${q ? `?${q}` : ''}`, { method: 'GET' });
+  },
+  statistics: (year) => request(`/reading-statistics?year=${year}`, { method: 'GET' }),
+};
