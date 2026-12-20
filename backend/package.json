@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed:catalogue": "node src/scripts/seedCatalogue.js",
+    "validate:catalogue": "node src/scripts/validateCatalogue.js",
     "test": "node --test"
   },
   "engines": {

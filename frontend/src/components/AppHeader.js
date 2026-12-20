@@ -1,6 +1,6 @@
 'use client';
 
-import { BookOpen, Library, LogOut } from 'lucide-react';
+import { Bookmark, BookOpen, Library, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -18,6 +18,7 @@ export default function AppHeader() {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: BookOpen },
     { href: '/catalogue', label: 'Book Catalogue', icon: Library },
+    { href: '/my-books', label: 'My Books', icon: Bookmark },
   ];
 
   return (
