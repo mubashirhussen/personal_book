@@ -25,7 +25,7 @@ export const protect = asyncHandler(async (req, res, next) => {
     return next(new AppError('Invalid authentication token.', 401));
   }
 
-  const user = await User.findById(payload.sub).select('name email createdAt updatedAt');
+  const user = await User.findById(payload.sub).select('name email role createdAt updatedAt');
 
   if (!user) {
     return next(new AppError('User account no longer exists.', 401));
@@ -35,6 +35,7 @@ export const protect = asyncHandler(async (req, res, next) => {
     id: user._id.toString(),
     name: user.name,
     email: user.email,
+    role: user.role || 'user',
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   };

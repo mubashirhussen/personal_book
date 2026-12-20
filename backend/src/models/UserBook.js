@@ -24,6 +24,10 @@ const userBookSchema = new mongoose.Schema(
       },
       default: 'want-to-read',
     },
+    completedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,

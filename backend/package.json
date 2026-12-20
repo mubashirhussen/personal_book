@@ -9,7 +9,7 @@
     "dev": "node --watch src/server.js",
     "seed:catalogue": "node src/scripts/seedCatalogue.js",
     "validate:catalogue": "node src/scripts/validateCatalogue.js",
-    "test": "node --test"
+    "test": "node --test --test-concurrency=1"
   },
   "engines": {
     "node": ">=20.0.0"

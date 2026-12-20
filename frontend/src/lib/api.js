@@ -105,3 +105,73 @@ export const myBooksApi = {
     request(`/my-books/${recordId}/status`, { method: 'PATCH', body: { status } }),
   remove: (recordId) => request(`/my-books/${recordId}`, { method: 'DELETE' }),
 };
+
+export const adminApi = {
+  dashboard: () => request('/admin/dashboard', { method: 'GET' }),
+  listCatalogue: ({ q = '', category = '', includeArchived = false, page = 1, limit = 20 } = {}) => {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (category) params.set('category', category);
+    params.set('includeArchived', String(includeArchived));
+    params.set('page', String(page));
+    params.set('limit', String(limit));
+    return request(`/admin/catalogue?${params.toString()}`, { method: 'GET' });
+  },
+  createBook: (data) => request('/admin/catalogue', { method: 'POST', body: data }),
+  updateBook: (id, data) => request(`/admin/catalogue/${id}`, { method: 'PUT', body: data }),
+  archiveOrDelete: (id) => request(`/admin/catalogue/${id}`, { method: 'DELETE' }),
+  restoreBook: (id) => request(`/admin/catalogue/${id}/restore`, { method: 'PATCH' }),
+  bulkImport: (books) => request('/admin/catalogue/import', { method: 'POST', body: { books } }),
+};
+
+export const goalsApi = {
+  list: () => request('/reading-goals', { method: 'GET' }),
+  save: (data) => request('/reading-goals', { method: 'POST', body: data }),
+  update: (id, target) => request(`/reading-goals/${id}`, { method: 'PUT', body: { target } }),
+};
+
+export const progressApi = {
+  get: ({ year, month } = {}) => {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const params = new URLSearchParams({ today });
+    if (year) params.set('year', String(year));
+    if (month) params.set('month', String(month));
+    return request(`/reading-progress?${params.toString()}`, { method: 'GET' });
+  },
+};
+
+export const sessionsApi = {
+  list: () => request('/reading-sessions', { method: 'GET' }),
+  create: (data) => request('/reading-sessions', { method: 'POST', body: data }),
+  remove: (id) => request(`/reading-sessions/${id}`, { method: 'DELETE' }),
+};
+
+export const ratingsApi = {
+  getForBook: (bookId) => request(`/ratings/book/${bookId}`, { method: 'GET' }),
+  save: (catalogueBookId, rating) =>
+    request('/ratings', { method: 'POST', body: { catalogueBookId, rating } }),
+  remove: (bookId) => request(`/ratings/book/${bookId}`, { method: 'DELETE' }),
+};
+
+export const reviewsApi = {
+  mine: () => request('/reviews/mine', { method: 'GET' }),
+  getForBook: (bookId) => request(`/reviews/book/${bookId}`, { method: 'GET' }),
+  create: (data) => request('/reviews', { method: 'POST', body: data }),
+  update: (id, data) => request(`/reviews/${id}`, { method: 'PUT', body: data }),
+  remove: (id) => request(`/reviews/${id}`, { method: 'DELETE' }),
+};
+
+export const notesApi = {
+  getForBook: (bookId) => request(`/notes/book/${bookId}`, { method: 'GET' }),
+  create: (data) => request('/notes', { method: 'POST', body: data }),
+  update: (id, data) => request(`/notes/${id}`, { method: 'PUT', body: data }),
+  remove: (id) => request(`/notes/${id}`, { method: 'DELETE' }),
+};
+
+export const highlightsApi = {
+  getForBook: (bookId) => request(`/highlights/book/${bookId}`, { method: 'GET' }),
+  create: (data) => request('/highlights', { method: 'POST', body: data }),
+  update: (id, data) => request(`/highlights/${id}`, { method: 'PUT', body: data }),
+  remove: (id) => request(`/highlights/${id}`, { method: 'DELETE' }),
+};

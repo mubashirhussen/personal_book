@@ -62,6 +62,11 @@ const catalogueBookSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    isArchived: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   {
     timestamps: true,

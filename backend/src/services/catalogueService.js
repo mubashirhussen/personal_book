@@ -31,7 +31,7 @@ export async function listCatalogue(userId, queryParams = {}) {
     limit = 18,
   } = queryParams;
 
-  const filter = {};
+  const filter = { isArchived: { $ne: true } };
 
   if (category) {
     filter.category = category;
@@ -130,6 +130,7 @@ export async function getCatalogueBookById(userId, bookId) {
 
 export async function getCatalogueCategories() {
   const aggregated = await CatalogueBook.aggregate([
+    { $match: { isArchived: { $ne: true } } },
     { $group: { _id: '$category', count: { $sum: 1 } } },
   ]);
 
@@ -179,7 +180,10 @@ export async function listMyBooks(userId, filters = {}) {
 }
 
 export async function addMyBook(userId, { catalogueBookId, status = 'want-to-read' }) {
-  const catalogueBook = await CatalogueBook.findById(catalogueBookId).lean();
+  const catalogueBook = await CatalogueBook.findOne({
+    _id: catalogueBookId,
+    isArchived: { $ne: true },
+  }).lean();
   if (!catalogueBook) {
     throw new AppError('Catalogue book not found.', 404);
   }
@@ -200,6 +204,7 @@ export async function addMyBook(userId, { catalogueBookId, status = 'want-to-rea
     userId,
     catalogueBookId,
     status,
+    completedAt: status === 'completed' ? new Date() : null,
   });
 
   return {
@@ -212,9 +217,21 @@ export async function addMyBook(userId, { catalogueBookId, status = 'want-to-rea
 }
 
 export async function updateMyBookStatus(userId, recordId, status) {
+  const existing = await UserBook.findOne({ _id: recordId, userId }).lean();
+  if (!existing) {
+    throw new AppError('Reading record not found.', 404);
+  }
+
+  let completedAt = existing.completedAt || null;
+  if (status === 'completed' && !completedAt) {
+    completedAt = new Date();
+  } else if (status !== 'completed') {
+    completedAt = null;
+  }
+
   const record = await UserBook.findOneAndUpdate(
     { _id: recordId, userId },
-    { $set: { status } },
+    { $set: { status, completedAt } },
     { returnDocument: 'after', runValidators: true }
   )
     .populate('catalogueBookId')
