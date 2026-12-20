@@ -32,28 +32,28 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-2xl border border-[#e2e2dc] bg-white p-8 shadow-sm">
         <Link
           href="/"
-          className="mb-6 inline-flex items-center gap-2 text-stone-900"
+          className="mb-6 inline-flex items-center gap-2 text-[#242824]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-stone-50">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#242824] text-[#f7f7f4]">
             <BookOpen className="h-4 w-4" />
           </span>
           <span className="text-sm font-semibold tracking-tight">BookShelf</span>
         </Link>
 
-        <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
           Welcome back
         </h1>
-        <p className="mt-1.5 text-sm text-stone-600">
+        <p className="mt-1.5 text-sm text-[#6c726c]">
           Log in to access your personal book collection.
         </p>
 
         {error && (
           <div
             role="alert"
-            className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mt-5 rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]"
           >
             {error}
           </div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
+              className="mb-1.5 block text-sm font-medium text-[#4a504a]"
             >
               Email
             </label>
@@ -75,14 +75,14 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#cdcdc5] bg-white px-3.5 py-2.5 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:ring-2 focus:ring-[#242824]/10"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
+              className="mb-1.5 block text-sm font-medium text-[#4a504a]"
             >
               Password
             </label>
@@ -94,25 +94,25 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#cdcdc5] bg-white px-3.5 py-2.5 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:ring-2 focus:ring-[#242824]/10"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-stone-50 transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#71866f] px-4 py-2.5 text-sm font-medium text-[#f7f7f4] transition hover:bg-[#5b6d59] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {submitting ? 'Logging in...' : 'Log in'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-stone-600">
+        <p className="mt-6 text-center text-sm text-[#6c726c]">
           New here?{' '}
           <Link
             href="/register"
-            className="font-medium text-stone-900 underline underline-offset-4 hover:text-stone-700"
+            className="font-medium text-[#242824] underline underline-offset-4 hover:text-[#4a504a]"
           >
             Create an account
           </Link>

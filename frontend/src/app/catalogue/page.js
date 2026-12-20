@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import AppHeader from '@/components/AppHeader';
+import AppShell from '@/components/AppShell';
 import CatalogueBookCard from '@/components/CatalogueBookCard';
 import CatalogueDetailModal from '@/components/CatalogueDetailModal';
 import { useAuth } from '@/context/AuthContext';
@@ -243,7 +243,7 @@ export default function CataloguePage() {
   if (authLoading || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-stone-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#6c726c]" />
       </main>
     );
   }
@@ -251,42 +251,41 @@ export default function CataloguePage() {
   const hasFilters = Boolean(searchQuery || selectedCategory || selectedStatus);
 
   return (
-    <div className="min-h-screen">
-      <AppHeader />
+    <AppShell>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
               Book Catalogue
             </h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-sm text-[#6c726c]">
               Discover curated titles across 10 categories and track your own reading progress.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-700">
-            <Library className="h-3.5 w-3.5 text-stone-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e2dc] bg-white px-3 py-1 text-xs font-medium text-[#4a504a]">
+            <Library className="h-3.5 w-3.5 text-[#6c726c]" />
             {totalCatalogueBooks} books in catalogue
           </span>
         </div>
 
         {/* Search & Filters */}
-        <section className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4">
+        <section className="space-y-3 rounded-2xl border border-[#e2e2dc] bg-white p-4">
           <div className="flex flex-col gap-3 md:flex-row">
             <form onSubmit={handleSearchSubmit} className="flex flex-1 gap-2">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b908b]" />
                 <input
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Search by title or author..."
-                  className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pl-9 pr-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:bg-white"
+                  className="w-full rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] py-2 pl-9 pr-3 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:bg-white"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 transition hover:bg-stone-800"
+                className="rounded-xl bg-[#71866f] px-4 py-2 text-sm font-medium text-[#f7f7f4] transition hover:bg-[#5b6d59]"
               >
                 Search
               </button>
@@ -300,7 +299,7 @@ export default function CataloguePage() {
                   setSelectedCategory(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 outline-none focus:border-stone-900 focus:bg-white sm:text-sm"
+                className="rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3 py-2 text-xs font-medium text-[#4a504a] outline-none focus:border-[#71866f] focus:bg-white sm:text-sm"
               >
                 <option value="">All categories</option>
                 {categories.map((cat) => (
@@ -317,7 +316,7 @@ export default function CataloguePage() {
                   setSelectedStatus(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 outline-none focus:border-stone-900 focus:bg-white sm:text-sm"
+                className="rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3 py-2 text-xs font-medium text-[#4a504a] outline-none focus:border-[#71866f] focus:bg-white sm:text-sm"
               >
                 <option value="">All statuses</option>
                 {BOOK_STATUS_OPTIONS.map((opt) => (
@@ -334,7 +333,7 @@ export default function CataloguePage() {
                   setSort(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 outline-none focus:border-stone-900 focus:bg-white sm:text-sm"
+                className="rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3 py-2 text-xs font-medium text-[#4a504a] outline-none focus:border-[#71866f] focus:bg-white sm:text-sm"
               >
                 <option value="title">Title (A–Z)</option>
                 <option value="year-desc">Newest first</option>
@@ -345,7 +344,7 @@ export default function CataloguePage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-600 transition hover:bg-stone-50 hover:text-stone-900"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#e2e2dc] bg-white px-3 py-2 text-xs font-medium text-[#6c726c] transition hover:bg-[#f7f7f4] hover:text-[#242824]"
                 >
                   <X className="h-3.5 w-3.5" />
                   Clear
@@ -354,9 +353,9 @@ export default function CataloguePage() {
             </div>
           </div>
 
-          <p className="text-xs text-stone-500">
-            Showing <strong className="text-stone-700">{books.length}</strong> of{' '}
-            <strong className="text-stone-700">{pagination.total}</strong> matching book
+          <p className="text-xs text-[#6c726c]">
+            Showing <strong className="text-[#4a504a]">{books.length}</strong> of{' '}
+            <strong className="text-[#4a504a]">{pagination.total}</strong> matching book
             {pagination.total === 1 ? '' : 's'}
           </p>
         </section>
@@ -364,7 +363,7 @@ export default function CataloguePage() {
         {successMessage && (
           <div
             role="status"
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="rounded-xl border border-[#c5d0c3] bg-[#e9eee8] px-4 py-3 text-sm text-[#495a47]"
           >
             {successMessage}
           </div>
@@ -373,23 +372,23 @@ export default function CataloguePage() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]"
           >
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-stone-200 bg-white py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-stone-400" />
+          <div className="flex items-center justify-center rounded-2xl border border-[#e2e2dc] bg-white py-20">
+            <Loader2 className="h-6 w-6 animate-spin text-[#8b908b]" />
           </div>
         ) : books.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
-            <Library className="mx-auto h-8 w-8 text-stone-300" />
-            <h2 className="mt-3 text-base font-medium text-stone-900">
+          <div className="rounded-2xl border border-dashed border-[#cdcdc5] bg-white px-6 py-16 text-center">
+            <Library className="mx-auto h-8 w-8 text-[#cdcdc5]" />
+            <h2 className="mt-3 text-base font-medium text-[#242824]">
               No catalogue books found
             </h2>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-[#6c726c]">
               {hasFilters
                 ? 'Try changing your search query, category, or reading status filter.'
                 : 'The catalogue has not been seeded yet.'}
@@ -398,7 +397,7 @@ export default function CataloguePage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
+                className="mt-4 rounded-xl border border-[#cdcdc5] bg-white px-4 py-2 text-sm font-medium text-[#4a504a] hover:bg-[#f7f7f4]"
               >
                 Clear filters
               </button>
@@ -408,7 +407,7 @@ export default function CataloguePage() {
           <>
             <section
               aria-label="Catalogue books"
-              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             >
               {books.map((book) => (
                 <CatalogueBookCard
@@ -427,7 +426,7 @@ export default function CataloguePage() {
             {pagination.totalPages > 1 && (
               <nav
                 aria-label="Catalogue pagination"
-                className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-3"
+                className="flex items-center justify-between rounded-2xl border border-[#e2e2dc] bg-white px-4 py-3"
               >
                 <button
                   type="button"
@@ -436,15 +435,15 @@ export default function CataloguePage() {
                     setPage((p) => Math.max(1, p - 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#e2e2dc] bg-white px-3 py-1.5 text-xs font-medium text-[#4a504a] transition hover:bg-[#f7f7f4] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   Previous
                 </button>
 
-                <span className="text-xs text-stone-600">
-                  Page <strong className="text-stone-900">{pagination.page}</strong> of{' '}
-                  <strong className="text-stone-900">{pagination.totalPages}</strong>
+                <span className="text-xs text-[#6c726c]">
+                  Page <strong className="text-[#242824]">{pagination.page}</strong> of{' '}
+                  <strong className="text-[#242824]">{pagination.totalPages}</strong>
                 </span>
 
                 <button
@@ -454,7 +453,7 @@ export default function CataloguePage() {
                     setPage((p) => Math.min(pagination.totalPages, p + 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#e2e2dc] bg-white px-3 py-1.5 text-xs font-medium text-[#4a504a] transition hover:bg-[#f7f7f4] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -473,6 +472,6 @@ export default function CataloguePage() {
         onStatusChange={handleStatusChange}
         onRemove={handleRemoveBook}
       />
-    </div>
+    </AppShell>
   );
 }

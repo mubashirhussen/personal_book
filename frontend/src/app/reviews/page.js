@@ -4,7 +4,7 @@ import { Globe, Loader2, Lock, MessageSquare, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import AppHeader from '@/components/AppHeader';
+import AppShell from '@/components/AppShell';
 import { useAuth } from '@/context/AuthContext';
 import { reviewsApi } from '@/lib/api';
 
@@ -68,50 +68,49 @@ export default function ReviewsPage() {
   if (authLoading || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-stone-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#6c726c]" />
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <AppHeader />
+    <AppShell>
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
               My Reviews
             </h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-sm text-[#6c726c]">
               Manage your book reviews and control whether each one is private or public.
             </p>
           </div>
           <Link
             href="/catalogue"
-            className="inline-flex items-center justify-center rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 hover:bg-stone-800"
+            className="inline-flex items-center justify-center rounded-xl bg-[#71866f] px-4 py-2 text-sm font-medium text-[#f7f7f4] hover:bg-[#5b6d59]"
           >
             Browse Catalogue
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-stone-200 bg-white py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-stone-400" />
+          <div className="flex items-center justify-center rounded-2xl border border-[#e2e2dc] bg-white py-20">
+            <Loader2 className="h-6 w-6 animate-spin text-[#8b908b]" />
           </div>
         ) : reviews.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
-            <MessageSquare className="mx-auto h-8 w-8 text-stone-300" />
-            <h2 className="mt-3 text-base font-medium text-stone-900">
+          <div className="rounded-2xl border border-dashed border-[#cdcdc5] bg-white px-6 py-16 text-center">
+            <MessageSquare className="mx-auto h-8 w-8 text-[#cdcdc5]" />
+            <h2 className="mt-3 text-base font-medium text-[#242824]">
               No reviews written yet
             </h2>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-[#6c726c]">
               Open any book in the Book Catalogue to leave a rating, review, note, or highlight.
             </p>
           </div>
@@ -120,14 +119,14 @@ export default function ReviewsPage() {
             {reviews.map((review) => (
               <article
                 key={review.id}
-                className="rounded-2xl border border-stone-200 bg-white p-5"
+                className="rounded-2xl border border-[#e2e2dc] bg-white p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-semibold text-stone-900">
+                    <h2 className="text-base font-semibold text-[#242824]">
                       {review.book?.title || 'Catalogue Book'}
                     </h2>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-[#6c726c]">
                       {review.book?.author}
                     </p>
                   </div>
@@ -138,8 +137,8 @@ export default function ReviewsPage() {
                       onClick={() => toggleVisibility(review)}
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium ${
                         review.isPublic
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                          : 'border-stone-200 bg-stone-50 text-stone-600'
+                          ? 'border-[#c5d0c3] bg-[#e9eee8] text-[#495a47]'
+                          : 'border-[#e2e2dc] bg-[#f7f7f4] text-[#6c726c]'
                       }`}
                     >
                       {review.isPublic ? (
@@ -153,14 +152,14 @@ export default function ReviewsPage() {
                       type="button"
                       onClick={() => handleDelete(review.id)}
                       aria-label="Delete review"
-                      className="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-[#8b908b] hover:bg-[#efefea] hover:text-[#242824]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-stone-700">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a504a]">
                   {review.content}
                 </p>
               </article>
@@ -168,6 +167,6 @@ export default function ReviewsPage() {
           </div>
         )}
       </main>
-    </div>
+    </AppShell>
   );
 }

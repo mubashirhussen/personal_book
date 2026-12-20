@@ -41,6 +41,7 @@ export default function BookFormModal({
   async function handleSubmit(event) {
     event.preventDefault();
     setError('');
+    setFieldErrors([]);
     setSubmitting(true);
 
     const tags = tagsInput
@@ -66,16 +67,20 @@ export default function BookFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#242824]/40 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
+      onClick={onClose}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
+      <div
+        className="w-full max-w-lg rounded-2xl border border-[#e2e2dc] bg-white p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between">
           <h2
             id="book-modal-title"
-            className="text-lg font-semibold tracking-tight text-stone-900"
+            className="text-lg font-semibold tracking-tight text-[#242824]"
           >
             {mode === 'edit' ? 'Edit book' : 'Add a new book'}
           </h2>
@@ -83,7 +88,7 @@ export default function BookFormModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900"
+            className="rounded-lg p-1.5 text-[#6c726c] transition hover:bg-[#efefea] hover:text-[#242824]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -92,11 +97,11 @@ export default function BookFormModal({
         {error && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mt-4 rounded-xl border border-[#242824]/25 bg-[#efefea] px-4 py-3 text-sm text-[#242824]"
           >
-            <p>{error}</p>
+            <p className="font-medium">{error}</p>
             {fieldErrors.length > 0 && (
-              <ul className="mt-1.5 list-inside list-disc space-y-0.5 text-xs">
+              <ul className="mt-1.5 list-inside list-disc space-y-0.5 text-xs text-[#4a504a]">
                 {fieldErrors.map((item, idx) => (
                   <li key={`${item.field}-${idx}`}>{item.message}</li>
                 ))}
@@ -107,10 +112,7 @@ export default function BookFormModal({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label
-              htmlFor="book-title"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-            >
+            <label htmlFor="book-title" className="mb-1.5 block text-xs font-medium text-[#4a504a]">
               Title
             </label>
             <input
@@ -121,15 +123,12 @@ export default function BookFormModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Dune"
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3.5 py-2.5 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:bg-white"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="book-author"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-            >
+            <label htmlFor="book-author" className="mb-1.5 block text-xs font-medium text-[#4a504a]">
               Author
             </label>
             <input
@@ -140,22 +139,19 @@ export default function BookFormModal({
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
               placeholder="e.g., Frank Herbert"
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3.5 py-2.5 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:bg-white"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="book-status"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-            >
+            <label htmlFor="book-status" className="mb-1.5 block text-xs font-medium text-[#4a504a]">
               Reading status
             </label>
             <select
               id="book-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3.5 py-2.5 text-sm text-[#242824] outline-none transition focus:border-[#71866f] focus:bg-white"
             >
               {BOOK_STATUS_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -166,11 +162,8 @@ export default function BookFormModal({
           </div>
 
           <div>
-            <label
-              htmlFor="book-tags"
-              className="mb-1.5 block text-sm font-medium text-stone-700"
-            >
-              Tags <span className="font-normal text-stone-400">(comma-separated)</span>
+            <label htmlFor="book-tags" className="mb-1.5 block text-xs font-medium text-[#4a504a]">
+              Tags <span className="font-normal text-[#8b908b]">(comma-separated)</span>
             </label>
             <input
               id="book-tags"
@@ -178,7 +171,7 @@ export default function BookFormModal({
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="e.g., sci-fi, classic, favorite"
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-[#e2e2dc] bg-[#f7f7f4] px-3.5 py-2.5 text-sm text-[#242824] outline-none transition placeholder:text-[#8b908b] focus:border-[#71866f] focus:bg-white"
             />
           </div>
 
@@ -186,14 +179,14 @@ export default function BookFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
+              className="rounded-xl border border-[#e2e2dc] bg-white px-4 py-2 text-sm font-medium text-[#4a504a] transition hover:bg-[#efefea]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#71866f] px-4 py-2 text-sm font-medium text-[#f7f7f4] transition hover:bg-[#5b6d59] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {mode === 'edit' ? 'Save changes' : 'Add book'}

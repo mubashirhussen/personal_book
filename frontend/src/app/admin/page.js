@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import AppHeader from '@/components/AppHeader';
+import AppShell from '@/components/AppShell';
 import { useAuth } from '@/context/AuthContext';
 import { adminApi } from '@/lib/api';
 
@@ -166,68 +166,67 @@ export default function AdminPage() {
   if (authLoading || !user || user.role !== 'admin') {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-stone-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#6c726c]" />
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <AppHeader />
+    <AppShell>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <Shield className="h-6 w-6 text-stone-900" />
+          <Shield className="h-6 w-6 text-[#242824]" />
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
               Admin Catalogue Management
             </h1>
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-[#6c726c]">
               Add, archive, restore, and bulk-import shared catalogue titles safely.
             </p>
           </div>
         </div>
 
         {success && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <div className="rounded-xl border border-[#c5d0c3] bg-[#e9eee8] px-4 py-3 text-sm text-[#495a47]">
             {success}
           </div>
         )}
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-stone-200 bg-white py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-stone-400" />
+          <div className="flex items-center justify-center rounded-2xl border border-[#e2e2dc] bg-white py-20">
+            <Loader2 className="h-6 w-6 animate-spin text-[#8b908b]" />
           </div>
         ) : (
           <>
             {/* Overview Stats */}
             <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                <p className="text-xs text-stone-500">Active Books</p>
-                <p className="mt-2 text-2xl font-semibold text-stone-900">
+              <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+                <p className="text-xs text-[#6c726c]">Active Books</p>
+                <p className="mt-2 text-2xl font-semibold text-[#242824]">
                   {dashboard?.totalBooks ?? 0}
                 </p>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                <p className="text-xs text-stone-500">Archived Books</p>
-                <p className="mt-2 text-2xl font-semibold text-stone-900">
+              <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+                <p className="text-xs text-[#6c726c]">Archived Books</p>
+                <p className="mt-2 text-2xl font-semibold text-[#242824]">
                   {dashboard?.archivedBooks ?? 0}
                 </p>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                <p className="text-xs text-stone-500">Categories</p>
-                <p className="mt-2 text-2xl font-semibold text-stone-900">
+              <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+                <p className="text-xs text-[#6c726c]">Categories</p>
+                <p className="mt-2 text-2xl font-semibold text-[#242824]">
                   {dashboard?.totalCategories ?? 10}
                 </p>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                <p className="text-xs text-stone-500">Missing Covers</p>
-                <p className="mt-2 text-2xl font-semibold text-stone-900">
+              <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+                <p className="text-xs text-[#6c726c]">Missing Covers</p>
+                <p className="mt-2 text-2xl font-semibold text-[#242824]">
                   {dashboard?.dataQuality?.missingCover ?? 0}
                 </p>
               </div>
@@ -237,9 +236,9 @@ export default function AdminPage() {
             <section className="grid gap-4 lg:grid-cols-2">
               <form
                 onSubmit={handleCreateBook}
-                className="space-y-3 rounded-2xl border border-stone-200 bg-white p-5"
+                className="space-y-3 rounded-2xl border border-[#e2e2dc] bg-white p-5"
               >
-                <h2 className="text-base font-semibold text-stone-900">
+                <h2 className="text-base font-semibold text-[#242824]">
                   Add Catalogue Book
                 </h2>
                 <input
@@ -248,7 +247,7 @@ export default function AdminPage() {
                   placeholder="Title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                  className="w-full rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                 />
                 <input
                   type="text"
@@ -256,12 +255,12 @@ export default function AdminPage() {
                   placeholder="Author"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                  className="w-full rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                 />
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                  className="w-full rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -275,14 +274,14 @@ export default function AdminPage() {
                     placeholder="ISBN (optional)"
                     value={isbn}
                     onChange={(e) => setIsbn(e.target.value)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                    className="rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                   />
                   <input
                     type="number"
                     placeholder="Year (optional)"
                     value={publishedYear}
                     onChange={(e) => setPublishedYear(e.target.value)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                    className="rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                   />
                 </div>
                 <input
@@ -290,18 +289,18 @@ export default function AdminPage() {
                   placeholder="Cover Image URL (optional)"
                   value={coverImage}
                   onChange={(e) => setCoverImage(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                  className="w-full rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                 />
                 <textarea
                   rows={2}
                   placeholder="Short description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                  className="w-full rounded-xl border border-[#cdcdc5] px-3 py-2 text-sm outline-none focus:border-[#71866f]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 hover:bg-stone-800"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#71866f] px-4 py-2 text-sm font-medium text-[#f7f7f4] hover:bg-[#5b6d59]"
                 >
                   <Plus className="h-4 w-4" />
                   Add Book
@@ -310,9 +309,9 @@ export default function AdminPage() {
 
               <form
                 onSubmit={handleBulkImport}
-                className="flex flex-col space-y-3 rounded-2xl border border-stone-200 bg-white p-5"
+                className="flex flex-col space-y-3 rounded-2xl border border-[#e2e2dc] bg-white p-5"
               >
-                <h2 className="text-base font-semibold text-stone-900">
+                <h2 className="text-base font-semibold text-[#242824]">
                   Bulk Import (JSON Array)
                 </h2>
                 <textarea
@@ -320,17 +319,17 @@ export default function AdminPage() {
                   placeholder='[{"title":"...","author":"...","category":"Data Science","publishedYear":2022}]'
                   value={importJson}
                   onChange={(e) => setImportJson(e.target.value)}
-                  className="w-full flex-1 rounded-xl border border-stone-300 p-3 font-mono text-xs outline-none focus:border-stone-900"
+                  className="w-full flex-1 rounded-xl border border-[#cdcdc5] p-3 font-mono text-xs outline-none focus:border-[#71866f]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#cdcdc5] bg-white px-4 py-2 text-sm font-medium text-[#323732] hover:bg-[#f7f7f4]"
                 >
                   <Upload className="h-4 w-4" />
                   Run Bulk Import
                 </button>
                 {importSummary && (
-                  <p className="rounded-lg bg-stone-50 p-2.5 text-xs text-stone-700">
+                  <p className="rounded-lg bg-[#f7f7f4] p-2.5 text-xs text-[#4a504a]">
                     Inserted: <strong>{importSummary.inserted}</strong> · Updated:{' '}
                     <strong>{importSummary.updated}</strong> · Skipped:{' '}
                     <strong>{importSummary.skipped}</strong> · Failed:{' '}
@@ -341,12 +340,12 @@ export default function AdminPage() {
             </section>
 
             {/* Recent Management Table */}
-            <section className="rounded-2xl border border-stone-200 bg-white p-5">
+            <section className="rounded-2xl border border-[#e2e2dc] bg-white p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-stone-900">
+                <h2 className="text-base font-semibold text-[#242824]">
                   Recent Catalogue Entries
                 </h2>
-                <label className="inline-flex items-center gap-2 text-xs text-stone-600">
+                <label className="inline-flex items-center gap-2 text-xs text-[#6c726c]">
                   <input
                     type="checkbox"
                     checked={includeArchived}
@@ -358,7 +357,7 @@ export default function AdminPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500">
+                    <tr className="border-b border-[#e2e2dc] text-[#6c726c]">
                       <th className="py-2 pr-3 font-medium">Title</th>
                       <th className="py-2 pr-3 font-medium">Author</th>
                       <th className="py-2 pr-3 font-medium">Category</th>
@@ -366,20 +365,20 @@ export default function AdminPage() {
                       <th className="py-2 text-right font-medium">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-[#efefea]">
                     {books.map((b) => (
                       <tr key={b._id}>
-                        <td className="py-2.5 pr-3 font-medium text-stone-900">
+                        <td className="py-2.5 pr-3 font-medium text-[#242824]">
                           {b.title}
                         </td>
-                        <td className="py-2.5 pr-3 text-stone-600">{b.author}</td>
-                        <td className="py-2.5 pr-3 text-stone-600">{b.category}</td>
+                        <td className="py-2.5 pr-3 text-[#6c726c]">{b.author}</td>
+                        <td className="py-2.5 pr-3 text-[#6c726c]">{b.category}</td>
                         <td className="py-2.5 pr-3">
                           <span
                             className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                               b.isArchived
-                                ? 'bg-amber-50 text-amber-800'
-                                : 'bg-emerald-50 text-emerald-800'
+                                ? 'bg-[#e9eee8] text-[#495a47]'
+                                : 'bg-[#e9eee8] text-[#495a47]'
                             }`}
                           >
                             {b.isArchived ? 'Archived' : 'Active'}
@@ -390,7 +389,7 @@ export default function AdminPage() {
                             <button
                               type="button"
                               onClick={() => handleRestore(b._id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-stone-700 hover:bg-stone-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#e2e2dc] px-2.5 py-1 text-[#4a504a] hover:bg-[#f7f7f4]"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Restore
@@ -399,7 +398,7 @@ export default function AdminPage() {
                             <button
                               type="button"
                               onClick={() => handleArchiveOrDelete(b)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1 text-red-700 hover:bg-red-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#cdcdc5] px-2.5 py-1 text-[#242824] hover:bg-[#efefea]"
                             >
                               <Archive className="h-3 w-3" />
                               Archive/Delete
@@ -415,6 +414,6 @@ export default function AdminPage() {
           </>
         )}
       </main>
-    </div>
+    </AppShell>
   );
 }

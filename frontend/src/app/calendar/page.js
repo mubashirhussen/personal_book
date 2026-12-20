@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import AppHeader from '@/components/AppHeader';
+import AppShell from '@/components/AppShell';
 import { useAuth } from '@/context/AuthContext';
 import { calendarApi } from '@/lib/api';
 
@@ -19,11 +19,11 @@ const MONTH_NAMES = [
 ];
 
 const LEVEL_COLORS = [
-  'bg-stone-100',
-  'bg-emerald-200',
-  'bg-emerald-400',
-  'bg-emerald-600',
-  'bg-emerald-800',
+  'bg-[#efefea]',
+  'bg-[#c5d0c3]',
+  'bg-[#8ea38b]',
+  'bg-[#71866f]',
+  'bg-[#495a47]',
 ];
 
 function pad(n) {
@@ -115,7 +115,7 @@ export default function CalendarPage() {
   if (authLoading || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-stone-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#6c726c]" />
       </main>
     );
   }
@@ -127,63 +127,62 @@ export default function CalendarPage() {
   );
 
   return (
-    <div className="min-h-screen">
-      <AppHeader />
+    <AppShell>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
             Reading Calendar &amp; Activity Timeline
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#6c726c]">
             Explore your actual daily reading activity, heatmap, and chronological timeline.
           </p>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]">
             {error}
           </div>
         )}
 
         {/* Stats Row */}
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs text-stone-500">Reading Days</p>
-            <p className="mt-2 text-2xl font-semibold text-stone-900">
+          <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+            <p className="text-xs text-[#6c726c]">Reading Days</p>
+            <p className="mt-2 text-2xl font-semibold text-[#242824]">
               {stats?.totalReadingDays ?? 0}
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs text-stone-500">Total Hours</p>
-            <p className="mt-2 text-2xl font-semibold text-stone-900">
+          <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+            <p className="text-xs text-[#6c726c]">Total Hours</p>
+            <p className="mt-2 text-2xl font-semibold text-[#242824]">
               {stats?.totalReadingHours ?? 0}h
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs text-stone-500">Pages Read</p>
-            <p className="mt-2 text-2xl font-semibold text-stone-900">
+          <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+            <p className="text-xs text-[#6c726c]">Pages Read</p>
+            <p className="mt-2 text-2xl font-semibold text-[#242824]">
               {stats?.totalPages ?? 0}
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4">
-            <p className="text-xs text-stone-500">Avg Daily Minutes</p>
-            <p className="mt-2 text-2xl font-semibold text-stone-900">
+          <div className="rounded-2xl border border-[#e2e2dc] bg-white p-4">
+            <p className="text-xs text-[#6c726c]">Avg Daily Minutes</p>
+            <p className="mt-2 text-2xl font-semibold text-[#242824]">
               {stats?.averageDailyMinutes ?? 0} min
             </p>
           </div>
         </section>
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-stone-200 bg-white py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-stone-400" />
+          <div className="flex items-center justify-center rounded-2xl border border-[#e2e2dc] bg-white py-20">
+            <Loader2 className="h-6 w-6 animate-spin text-[#8b908b]" />
           </div>
         ) : (
           <section className="grid gap-4 lg:grid-cols-3">
             {/* Monthly Calendar Grid */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 lg:col-span-2">
+            <div className="rounded-2xl border border-[#e2e2dc] bg-white p-5 lg:col-span-2">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="flex items-center gap-2 text-base font-semibold text-stone-900">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-[#242824]">
                   <CalendarIcon className="h-4 w-4" />
                   {MONTH_NAMES[month - 1]} {year}
                 </h2>
@@ -192,7 +191,7 @@ export default function CalendarPage() {
                     type="button"
                     onClick={prevMonth}
                     aria-label="Previous month"
-                    className="rounded-lg border border-stone-200 p-1.5 hover:bg-stone-50"
+                    className="rounded-lg border border-[#e2e2dc] p-1.5 hover:bg-[#f7f7f4]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -200,14 +199,14 @@ export default function CalendarPage() {
                     type="button"
                     onClick={nextMonth}
                     aria-label="Next month"
-                    className="rounded-lg border border-stone-200 p-1.5 hover:bg-stone-50"
+                    className="rounded-lg border border-[#e2e2dc] p-1.5 hover:bg-[#f7f7f4]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-stone-500">
+              <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-[#6c726c]">
                 {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
                   <div key={d} className="py-1">{d}</div>
                 ))}
@@ -229,9 +228,9 @@ export default function CalendarPage() {
                       onClick={() => setSelectedDate(dateStr)}
                       className={`flex h-14 flex-col items-center justify-between rounded-xl border p-1.5 text-xs transition ${
                         isSelected
-                          ? 'border-stone-900 ring-2 ring-stone-900/15'
-                          : 'border-stone-200 hover:border-stone-300'
-                      } ${LEVEL_COLORS[level]} ${level >= 3 ? 'text-white' : 'text-stone-800'}`}
+                          ? 'border-[#242824] ring-2 ring-[#242824]/15'
+                          : 'border-[#e2e2dc] hover:border-[#cdcdc5]'
+                      } ${LEVEL_COLORS[level]} ${level >= 3 ? 'text-white' : 'text-[#323732]'}`}
                     >
                       <span className="font-medium">{dayNum}</span>
                       {info && info.minutes > 0 && (
@@ -243,7 +242,7 @@ export default function CalendarPage() {
               </div>
 
               {/* Legend */}
-              <div className="mt-4 flex items-center justify-end gap-1.5 text-[11px] text-stone-500">
+              <div className="mt-4 flex items-center justify-end gap-1.5 text-[11px] text-[#6c726c]">
                 <span>Less</span>
                 {LEVEL_COLORS.map((c, idx) => (
                   <span key={idx} className={`h-3 w-3 rounded-sm ${c}`} />
@@ -253,19 +252,19 @@ export default function CalendarPage() {
             </div>
 
             {/* Selected Day Details */}
-            <aside className="rounded-2xl border border-stone-200 bg-white p-5">
-              <h2 className="text-base font-semibold text-stone-900">
+            <aside className="rounded-2xl border border-[#e2e2dc] bg-white p-5">
+              <h2 className="text-base font-semibold text-[#242824]">
                 {selectedDate}
               </h2>
               {!dayDetails ||
               (dayDetails.sessions.length === 0 &&
                 dayDetails.completedBooks.length === 0) ? (
-                <p className="mt-3 text-sm text-stone-500">
+                <p className="mt-3 text-sm text-[#6c726c]">
                   No reading activity recorded on this date.
                 </p>
               ) : (
                 <div className="mt-4 space-y-4">
-                  <div className="flex items-center gap-2 text-xs text-stone-600">
+                  <div className="flex items-center gap-2 text-xs text-[#6c726c]">
                     <Clock className="h-3.5 w-3.5" />
                     <span>
                       {dayDetails.summary.totalMinutes} min ·{' '}
@@ -275,21 +274,21 @@ export default function CalendarPage() {
 
                   {dayDetails.sessions.length > 0 && (
                     <div className="space-y-2">
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#6c726c]">
                         Sessions
                       </h3>
                       {dayDetails.sessions.map((s) => (
                         <div
                           key={s._id}
-                          className="rounded-xl border border-stone-100 bg-stone-50 p-3 text-xs"
+                          className="rounded-xl border border-[#efefea] bg-[#f7f7f4] p-3 text-xs"
                         >
-                          <p className="font-medium text-stone-900">{s.bookTitle}</p>
-                          <p className="text-stone-600">
+                          <p className="font-medium text-[#242824]">{s.bookTitle}</p>
+                          <p className="text-[#6c726c]">
                             {s.durationMinutes} min
                             {s.pagesRead > 0 ? ` · ${s.pagesRead} pages` : ''}
                           </p>
                           {s.notes && (
-                            <p className="mt-1 text-stone-500">{s.notes}</p>
+                            <p className="mt-1 text-[#6c726c]">{s.notes}</p>
                           )}
                         </div>
                       ))}
@@ -298,11 +297,11 @@ export default function CalendarPage() {
 
                   {dayDetails.completedBooks.length > 0 && (
                     <div className="space-y-1.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#6c726c]">
                         Completed Books
                       </h3>
                       {dayDetails.completedBooks.map((b, i) => (
-                        <p key={i} className="text-xs font-medium text-emerald-800">
+                        <p key={i} className="text-xs font-medium text-[#495a47]">
                           ✓ {b.title}
                         </p>
                       ))}
@@ -315,28 +314,28 @@ export default function CalendarPage() {
         )}
 
         {/* Activity Timeline */}
-        <section className="rounded-2xl border border-stone-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-stone-900">
+        <section className="rounded-2xl border border-[#e2e2dc] bg-white p-5">
+          <h2 className="text-base font-semibold text-[#242824]">
             Activity Timeline
           </h2>
           {timeline.length === 0 ? (
-            <p className="mt-3 text-sm text-stone-500">
+            <p className="mt-3 text-sm text-[#6c726c]">
               No recorded reading events yet.
             </p>
           ) : (
-            <div className="mt-3 divide-y divide-stone-100">
+            <div className="mt-3 divide-y divide-[#efefea]">
               {timeline.slice(0, 20).map((event) => (
                 <div
                   key={event.id}
                   className="flex items-start justify-between gap-3 py-2.5 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-stone-900">{event.title}</p>
+                    <p className="font-medium text-[#242824]">{event.title}</p>
                     {event.detail && (
-                      <p className="text-xs text-stone-500">{event.detail}</p>
+                      <p className="text-xs text-[#6c726c]">{event.detail}</p>
                     )}
                   </div>
-                  <span className="shrink-0 text-xs text-stone-400">
+                  <span className="shrink-0 text-xs text-[#8b908b]">
                     {event.date}
                   </span>
                 </div>
@@ -345,6 +344,6 @@ export default function CalendarPage() {
           )}
         </section>
       </main>
-    </div>
+    </AppShell>
   );
 }

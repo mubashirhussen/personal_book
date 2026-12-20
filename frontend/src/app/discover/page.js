@@ -12,15 +12,15 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import AppHeader from '@/components/AppHeader';
+import AppShell from '@/components/AppShell';
 import { useAuth } from '@/context/AuthContext';
 import { myBooksApi, recommendationsApi } from '@/lib/api';
 
 function RecommendationCard({ book, onAdd, onDismiss, showDismiss, metaLabel }) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4">
+    <article className="flex flex-col justify-between rounded-2xl border border-[#e2e2dc] bg-white p-4">
       <div className="flex items-start gap-3.5">
-        <div className="h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-100">
+        <div className="h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-[#e2e2dc] bg-[#efefea]">
           {book.coverImage ? (
             <img
               src={book.coverImage}
@@ -29,32 +29,32 @@ function RecommendationCard({ book, onAdd, onDismiss, showDismiss, metaLabel }) 
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-stone-400">
+            <div className="flex h-full w-full items-center justify-center text-[#8b908b]">
               <BookOpen className="h-5 w-5" />
             </div>
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-1 text-[11px] font-medium uppercase tracking-wide text-stone-500">
+          <p className="line-clamp-1 text-[11px] font-medium uppercase tracking-wide text-[#6c726c]">
             {book.category}
           </p>
-          <h3 className="mt-0.5 line-clamp-2 text-sm font-semibold text-stone-900">
+          <h3 className="mt-0.5 line-clamp-2 text-sm font-semibold text-[#242824]">
             {book.title}
           </h3>
-          <p className="mt-0.5 line-clamp-1 text-xs text-stone-600">{book.author}</p>
+          <p className="mt-0.5 line-clamp-1 text-xs text-[#6c726c]">{book.author}</p>
           {(book.reason || metaLabel) && (
-            <p className="mt-1.5 text-[11px] text-amber-800">
+            <p className="mt-1.5 text-[11px] text-[#495a47]">
               {metaLabel || book.reason}
             </p>
           )}
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 border-t border-stone-100 pt-3">
+      <div className="mt-4 flex items-center gap-2 border-t border-[#efefea] pt-3">
         <button
           type="button"
           onClick={() => onAdd(book._id)}
-          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-50 hover:bg-stone-800"
+          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[#71866f] px-3 py-1.5 text-xs font-medium text-[#f7f7f4] hover:bg-[#5b6d59]"
         >
           <Plus className="h-3.5 w-3.5" />
           Want to Read
@@ -64,7 +64,7 @@ function RecommendationCard({ book, onAdd, onDismiss, showDismiss, metaLabel }) 
             type="button"
             onClick={() => onDismiss(book._id)}
             aria-label={`Dismiss ${book.title}`}
-            className="inline-flex items-center justify-center rounded-lg border border-stone-200 px-2.5 py-1.5 text-xs text-stone-500 hover:bg-stone-50 hover:text-stone-800"
+            className="inline-flex items-center justify-center rounded-lg border border-[#e2e2dc] px-2.5 py-1.5 text-xs text-[#6c726c] hover:bg-[#f7f7f4] hover:text-[#323732]"
           >
             <EyeOff className="h-3.5 w-3.5" />
           </button>
@@ -147,29 +147,28 @@ export default function DiscoverPage() {
   if (authLoading || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-stone-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#6c726c]" />
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <AppHeader />
+    <AppShell>
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#242824]">
               Discover Books
             </h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-sm text-[#6c726c]">
               Transparent rule-based recommendations driven by your real reading history and ratings.
             </p>
           </div>
           <button
             type="button"
             onClick={loadAll}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#cdcdc5] bg-white px-3.5 py-2 text-xs font-medium text-[#4a504a] hover:bg-[#f7f7f4]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -177,36 +176,36 @@ export default function DiscoverPage() {
         </div>
 
         {success && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <div className="rounded-xl border border-[#c5d0c3] bg-[#e9eee8] px-4 py-3 text-sm text-[#495a47]">
             {success}
           </div>
         )}
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-xl border border-[#cdcdc5] bg-[#efefea] px-4 py-3 text-sm text-[#242824]">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-stone-200 bg-white py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-stone-400" />
+          <div className="flex items-center justify-center rounded-2xl border border-[#e2e2dc] bg-white py-20">
+            <Loader2 className="h-6 w-6 animate-spin text-[#8b908b]" />
           </div>
         ) : (
           <>
             <section>
               <div className="mb-3 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-600" />
-                <h2 className="text-lg font-semibold text-stone-900">
+                <Sparkles className="h-4 w-4 text-[#71866f]" />
+                <h2 className="text-lg font-semibold text-[#242824]">
                   Recommended for You
                 </h2>
               </div>
               {!hasPersonalization && (
-                <p className="mb-3 text-xs text-stone-500">
+                <p className="mb-3 text-xs text-[#6c726c]">
                   Add or rate a few books from the Book Catalogue to personalize these suggestions.
                 </p>
               )}
               {forYou.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-stone-200 bg-white p-8 text-center text-sm text-stone-500">
+                <div className="rounded-xl border border-dashed border-[#e2e2dc] bg-white p-8 text-center text-sm text-[#6c726c]">
                   No recommendations available right now.
                 </div>
               ) : (
@@ -226,13 +225,13 @@ export default function DiscoverPage() {
 
             <section>
               <div className="mb-3 flex items-center gap-2">
-                <Flame className="h-4 w-4 text-orange-600" />
-                <h2 className="text-lg font-semibold text-stone-900">
+                <Flame className="h-4 w-4 text-[#71866f]" />
+                <h2 className="text-lg font-semibold text-[#242824]">
                   Popular Books
                 </h2>
               </div>
               {popular.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-stone-200 bg-white p-6 text-sm text-stone-500">
+                <div className="rounded-xl border border-dashed border-[#e2e2dc] bg-white p-6 text-sm text-[#6c726c]">
                   Not enough reader ratings or activity yet to rank popular books.
                 </div>
               ) : (
@@ -255,13 +254,13 @@ export default function DiscoverPage() {
 
             <section>
               <div className="mb-3 flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-sky-600" />
-                <h2 className="text-lg font-semibold text-stone-900">
+                <TrendingUp className="h-4 w-4 text-[#71866f]" />
+                <h2 className="text-lg font-semibold text-[#242824]">
                   Trending (Last 30 Days)
                 </h2>
               </div>
               {trending.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-stone-200 bg-white p-6 text-sm text-stone-500">
+                <div className="rounded-xl border border-dashed border-[#e2e2dc] bg-white p-6 text-sm text-[#6c726c]">
                   No recent reading activity in the last 30 days yet.
                 </div>
               ) : (
@@ -280,6 +279,6 @@ export default function DiscoverPage() {
           </>
         )}
       </main>
-    </div>
+    </AppShell>
   );
 }
