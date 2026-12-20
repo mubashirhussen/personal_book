@@ -16,9 +16,24 @@ export function createApp() {
   app.use(helmet());
 
   // CORS restricted to the configured frontend origin
+  // In local development, allow both localhost and 127.0.0.1 on the same port
+  const allowedOrigins = isProduction
+    ? [frontendUrl]
+    : [
+        frontendUrl,
+        frontendUrl.replace('localhost', '127.0.0.1'),
+        frontendUrl.replace('127.0.0.1', 'localhost'),
+      ];
+
   app.use(
     cors({
-      origin: frontendUrl,
+      origin(origin, callback) {
+        // Allow requests with no Origin header (curl, Postman, server-to-server)
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
