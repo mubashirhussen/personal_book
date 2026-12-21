@@ -50,6 +50,38 @@ export function createApp() {
   app.use(express.urlencoded({ extended: false, limit: '16kb' }));
   app.use(cookieParser());
 
+  // Root API info route
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      success: true,
+      message: 'Personal Book Manager API is live.',
+      health: '/api/health',
+      frontend: frontendUrl,
+      endpoints: [
+        '/api/health',
+        '/api/auth',
+        '/api/books',
+        '/api/catalogue',
+        '/api/my-books',
+        '/api/dashboard',
+        '/api/reading-goals',
+        '/api/reading-progress',
+        '/api/reading-sessions',
+        '/api/ratings',
+        '/api/reviews',
+        '/api/notes',
+        '/api/highlights',
+        '/api/recommendations',
+        '/api/challenges',
+        '/api/achievements',
+        '/api/reading-calendar',
+        '/api/reading-activity',
+        '/api/reading-statistics',
+        '/api/admin',
+      ],
+    });
+  });
+
   // API routes
   app.use('/api', apiRoutes);
 
