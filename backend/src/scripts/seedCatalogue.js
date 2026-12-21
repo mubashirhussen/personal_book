@@ -186,23 +186,13 @@ async function collectBooks() {
   return { books, invalid, skipped };
 }
 
-async function seedCatalogue() {
-  const mongoUri = process.env.MONGODB_URI;
-  if (!mongoUri) {
-    console.error('Missing MONGODB_URI environment variable.');
-    process.exit(1);
-  }
-
+export async function seedCatalogueData() {
   console.log('Fetching genuine book metadata from Open Library...');
   const { books, invalid, skipped } = await collectBooks();
   console.log(
     `Fetched ${books.length} unique validated books (${skipped} skipped duplicates, ${invalid} invalid).`
   );
 
-  await mongoose.connect(mongoUri);
-  console.log('Connected to MongoDB.');
-
-  // Ensure indexes exist before bulk upserting
   await CatalogueBook.syncIndexes();
 
   let imported = 0;
@@ -225,6 +215,7 @@ async function seedCatalogue() {
           },
           $setOnInsert: {
             sourceKey: book.sourceKey,
+            isArchived: false,
           },
         },
         { upsert: true }
@@ -255,10 +246,41 @@ async function seedCatalogue() {
   console.log(`Invalid records:  ${invalid}`);
   console.log(`Total in DB:      ${totalInDb}`);
 
+  return { imported, updated, skipped: skipped + writeSkipped, invalid, totalInDb };
+}
+
+export async function seedCatalogueIfEmpty() {
+  try {
+    const existingCount = await CatalogueBook.countDocuments();
+    if (existingCount > 0) {
+      return;
+    }
+    console.log('Catalogue is empty. Running automatic initial seed from Open Library...');
+    await seedCatalogueData();
+  } catch (error) {
+    console.error('Automatic catalogue seed failed:', error.message);
+  }
+}
+
+async function runCli() {
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
+    console.error('Missing MONGODB_URI environment variable.');
+    process.exit(1);
+  }
+
+  await mongoose.connect(mongoUri);
+  console.log('Connected to MongoDB.');
+  await seedCatalogueData();
   await mongoose.connection.close();
 }
 
-seedCatalogue().catch((error) => {
-  console.error('Catalogue seed failed:', error.message);
-  process.exit(1);
-});
+const isDirectExecution =
+  process.argv[1] && process.argv[1].endsWith('seedCatalogue.js');
+
+if (isDirectExecution) {
+  runCli().catch((error) => {
+    console.error('Catalogue seed failed:', error.message);
+    process.exit(1);
+  });
+}
