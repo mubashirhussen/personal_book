@@ -9,6 +9,8 @@ A full-stack Personal Book Manager built with the MERN stack and Next.js App Rou
 - **Health Check:** https://personal-book.onrender.com/api/health
 - **GitHub Repository:** https://github.com/mubashirhussen/personal_book
 
+> **Reviewer Note:** The backend runs on Render's free tier, so the very first request after a period of inactivity may take ~30–50 seconds to wake up. Subsequent requests are fast.
+
 ## Design System
 
 Minimal editorial palette using only three primary colors:
